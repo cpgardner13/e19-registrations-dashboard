@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Section E19 Event Registrations Dashboard</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #1d2230;
+      --panel: #262d3f;
+      --panel-soft: #2d3550;
+      --line: #3a4466;
+      --text: #e8ecf7;
+      --muted: #9aa6c8;
+      --accent: #8fb4ff;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 14px/1.45 system-ui, Segoe UI, Arial, sans-serif;
+      padding: 14px;
+    }
+
+    .wrap { max-width: 1280px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 1.35rem; }
+    .sub { color: var(--muted); margin: 0 0 12px; }
+
+    .bar, .page-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    button {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 11px;
+      cursor: pointer;
+      font: inherit;
+    }
+    button.active {
+      background: var(--accent);
+      color: #0f1729;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .controls label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-bottom: 4px;
+    }
+    .controls input,
+    .controls select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel-soft);
+      color: var(--text);
+      padding: 7px 8px;
+      font: inherit;
+    }
+
+    .table-wrap {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 860px;
+    }
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      color: var(--muted);
+      user-select: none;
+      white-space: nowrap;
+    }
+    th button {
+      all: unset;
+      cursor: pointer;
+      color: inherit;
+      font-weight: 600;
+    }
+    .count {
+      color: var(--muted);
+      margin: 8px 0 0;
+      font-size: 0.85rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .stat {
+      border: 1px solid var(--line);
+      background: var(--panel-soft);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .stat .v { font-size: 1.5rem; font-weight: 700; color: var(--accent); display: block; }
+    .stat .l { color: var(--muted); font-size: 0.82rem; }
+
+    .dist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 10px;
+    }
+
+    .dist h3 {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .dist table { min-width: 0; }
+    .dist table th, .dist table td { padding: 6px 8px; }
+
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Section E19 Event Registrations Dashboard</h1>
+    <p class="sub" id="generatedAt">Loading…</p>
+
+    <div class="bar" id="eventTabs"></div>
+    <div class="page-tabs" id="pageTabs"></div>
+
+    <div class="card" id="attendeesPage">
+      <div class="controls">
+        <div>
+          <label for="qName">Name</label>
+          <input id="qName" type="text" placeholder="Contains…" />
+        </div>
+        <div>
+          <label for="qLodge">Lodge</label>
+          <input id="qLodge" type="text" placeholder="Contains…" />
+        </div>
+        <div>
+          <label for="qAge">Age Group</label>
+          <select id="qAge">
+            <option value="">All</option>
+            <option value="Y">Y</option>
+            <option value="YA">YA</option>
+            <option value="A">A</option>
+          </select>
+        </div>
+        <div>
+          <label for="qGender">Gender</label>
+          <input id="qGender" type="text" placeholder="Contains…" />
+        </div>
+        <div>
+          <label for="qVariant">Variant</label>
+          <input id="qVariant" type="text" placeholder="Contains…" />
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr id="theadRow"></tr>
+          </thead>
+          <tbody id="attendeesRows"></tbody>
+        </table>
+      </div>
+      <div class="count" id="tableCount"></div>
+    </div>
+
+    <div class="card" id="statsPage" style="display:none;">
+      <div class="stats-grid">
+        <div class="stat"><span class="v" id="totalAttendees">0</span><span class="l">Total Attendees</span></div>
+      </div>
+      <div class="dist-grid" id="distTables"></div>
+    </div>
+  </div>
+
+  <script>
+    const FALLBACK_DATA = {
+      generatedAt: null,
+      events: [
+        { id: "whale-pass", name: "2027 E19 Whale Pass", eventId: 1372, eventDate: "2027-02-02", eventUrl: "https://registration.oa-scouting.org/Event/1372", attendees: [] },
+        { id: "nef-2027", name: "Section E19 New England Fellowship 2027", eventId: 1370, eventDate: "2027-06-11", eventUrl: "https://registration.oa-scouting.org/Event/1370", attendees: [] },
+        { id: "act-2027", name: "Section E19 ACT Conference 2027", eventId: 1371, eventDate: "2027-04-03", eventUrl: "https://registration.oa-scouting.org/Event/1371", attendees: [] }
+      ]
+    };
+
+    const COLS = [
+      { key: "name", label: "Name" },
+      { key: "lodge", label: "Lodge" },
+      { key: "ageGroup", label: "Age Group at Event" },
+      { key: "gender", label: "Gender" },
+      { key: "variant", label: "Variant" }
+    ];
+
+    const state = {
+      data: FALLBACK_DATA,
+      activeEventId: "whale-pass",
+      activePage: "attendees",
+      sortKey: "name",
+      sortDir: "asc",
+      filters: { name: "", lodge: "", ageGroup: "", gender: "", variant: "" }
+    };
+
+    function parseDate(value) {
+      if (!value) return null;
+      const d = new Date(value);
+      return Number.isNaN(d.getTime()) ? null : d;
+    }
+
+    function parseNumber(value) {
+      if (value === null || value === undefined || value === "") return null;
+      const n = Number(String(value).trim());
+      return Number.isFinite(n) ? n : null;
+    }
+
+    function yearsAtDate(dob, eventDate) {
+      if (!dob || !eventDate) return null;
+      let years = eventDate.getFullYear() - dob.getFullYear();
+      const beforeBirthday =
+        eventDate.getMonth() < dob.getMonth() ||
+        (eventDate.getMonth() === dob.getMonth() && eventDate.getDate() < dob.getDate());
+      if (beforeBirthday) years -= 1;
+      return years >= 0 ? years : null;
+    }
+
+    function ageGroupFromAge(age) {
+      if (age === null || age === undefined || Number.isNaN(age)) return "";
+      if (age < 18) return "Y";
+      if (age <= 20) return "YA";
+      return "A";
+    }
+
+    function normalizeAttendee(raw, eventDate) {
+      const eventDt = parseDate(eventDate);
+      const dob = parseDate(raw.dob || raw.birthDate || raw.dateOfBirth);
+      const suppliedAge = parseNumber(raw.age);
+      const calculatedAge = yearsAtDate(dob, eventDt);
+      const age = calculatedAge !== null ? calculatedAge : suppliedAge;
+      const ageGroup = (raw.ageGroup || "").trim() || ageGroupFromAge(age);
+
+      return {
+        name: (raw.name || "").trim(),
+        lodge: (raw.lodge || "").trim(),
+        ageGroup: ageGroup || "",
+        gender: (raw.gender || "").trim(),
+        variant: (raw.variant || "").trim()
+      };
+    }
+
+    function normalizeData(data) {
+      const out = { generatedAt: data.generatedAt || null, events: [] };
+      for (const ev of data.events || []) {
+        const eventDate = ev.eventDate || null;
+        const attendees = (ev.attendees || []).map((a) => normalizeAttendee(a, eventDate));
+        out.events.push({
+          id: ev.id,
+          name: ev.name,
+          eventId: ev.eventId,
+          eventDate,
+          eventUrl: ev.eventUrl,
+          attendees
+        });
+      }
+      return out;
+    }
+
+    async function loadData() {
+      const urlParams = new URLSearchParams(location.search);
+      const src = urlParams.get("data") || "e19-event-registrations-data.json";
+      try {
+        const res = await fetch(src, { cache: "no-store" });
+        if (!res.ok) throw new Error("failed");
+        const json = await res.json();
+        return normalizeData(json);
+      } catch {
+        return normalizeData(FALLBACK_DATA);
+      }
+    }
+
+    function activeEvent() {
+      return state.data.events.find((e) => e.id === state.activeEventId) || state.data.events[0];
+    }
+
+    function matchesFilter(value, q) {
+      if (!q) return true;
+      return String(value || "").toLowerCase().includes(q);
+    }
+
+    function filteredAttendees() {
+      const ev = activeEvent();
+      const f = state.filters;
+      return ev.attendees.filter((r) =>
+        matchesFilter(r.name, f.name) &&
+        matchesFilter(r.lodge, f.lodge) &&
+        matchesFilter(r.gender, f.gender) &&
+        matchesFilter(r.variant, f.variant) &&
+        (!f.ageGroup || r.ageGroup === f.ageGroup)
+      );
+    }
+
+    function sortRows(rows) {
+      const key = state.sortKey;
+      const dir = state.sortDir === "asc" ? 1 : -1;
+      return rows.slice().sort((a, b) => {
+        const av = String(a[key] || "").toLowerCase();
+        const bv = String(b[key] || "").toLowerCase();
+        if (av < bv) return -1 * dir;
+        if (av > bv) return 1 * dir;
+        return 0;
+      });
+    }
+
+    function distribution(rows, key, customFilter) {
+      const map = new Map();
+      for (const r of rows) {
+        if (customFilter && !customFilter(r)) continue;
+        const k = (r[key] || "Unknown").trim() || "Unknown";
+        map.set(k, (map.get(k) || 0) + 1);
+      }
+      const total = [...map.values()].reduce((a, b) => a + b, 0);
+      return [...map.entries()]
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+        .map(([label, count]) => ({ label, count, pct: total ? (count / total) * 100 : 0 }));
+    }
+
+    function distTableHtml(title, rows) {
+      return `
+        <div class="card dist">
+          <h3>${title}</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Value</th><th>Count</th><th>%</th></tr></thead>
+              <tbody>
+                ${rows.length ? rows.map((r) => `
+                  <tr><td>${escapeHtml(r.label)}</td><td>${r.count}</td><td>${r.pct.toFixed(1)}%</td></tr>
+                `).join("") : `<tr><td colspan="3" class="muted">No data</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function renderTabs() {
+      const eventTabs = document.getElementById("eventTabs");
+      eventTabs.innerHTML = state.data.events.map((ev) => `
+        <button class="${ev.id === state.activeEventId ? "active" : ""}" data-event="${ev.id}">
+          ${escapeHtml(ev.name)}
+        </button>
+      `).join("");
+      for (const b of eventTabs.querySelectorAll("button[data-event]")) {
+        b.onclick = () => {
+          state.activeEventId = b.dataset.event;
+          render();
+        };
+      }
+
+      const pageTabs = document.getElementById("pageTabs");
+      pageTabs.innerHTML = `
+        <button class="${state.activePage === "attendees" ? "active" : ""}" data-page="attendees">Attendees</button>
+        <button class="${state.activePage === "stats" ? "active" : ""}" data-page="stats">Stats</button>
+      `;
+      for (const b of pageTabs.querySelectorAll("button[data-page]")) {
+        b.onclick = () => {
+          state.activePage = b.dataset.page;
+          render();
+        };
+      }
+    }
+
+    function renderAttendeeTable() {
+      const thead = document.getElementById("theadRow");
+      thead.innerHTML = COLS.map((c) => {
+        const arrow = state.sortKey === c.key ? (state.sortDir === "asc" ? " ▲" : " ▼") : "";
+        return `<th><button data-sort="${c.key}">${c.label}${arrow}</button></th>`;
+      }).join("");
+
+      for (const b of thead.querySelectorAll("button[data-sort]")) {
+        b.onclick = () => {
+          const key = b.dataset.sort;
+          if (state.sortKey === key) state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
+          else {
+            state.sortKey = key;
+            state.sortDir = "asc";
+          }
+          renderAttendeeTable();
+        };
+      }
+
+      const rows = sortRows(filteredAttendees());
+      const tbody = document.getElementById("attendeesRows");
+      tbody.innerHTML = rows.length
+        ? rows.map((r) => `
+          <tr>
+            <td>${escapeHtml(r.name)}</td>
+            <td>${escapeHtml(r.lodge)}</td>
+            <td>${escapeHtml(r.ageGroup)}</td>
+            <td>${escapeHtml(r.gender)}</td>
+            <td>${escapeHtml(r.variant)}</td>
+          </tr>
+        `).join("")
+        : `<tr><td colspan="5" class="muted">No attendees match current filters.</td></tr>`;
+
+      const all = activeEvent().attendees.length;
+      document.getElementById("tableCount").textContent = `Showing ${rows.length} of ${all} attendees`;
+    }
+
+    function renderStats() {
+      const rows = activeEvent().attendees;
+      document.getElementById("totalAttendees").textContent = String(rows.length);
+
+      const lodgeDist = distribution(rows, "lodge");
+      const ageDist = distribution(rows, "ageGroup");
+      const genderDist = distribution(rows, "gender");
+      const youthGenderDist = distribution(rows, "gender", (r) => r.ageGroup === "Y" || r.ageGroup === "YA");
+
+      document.getElementById("distTables").innerHTML =
+        distTableHtml("Distribution of Lodges", lodgeDist) +
+        distTableHtml("Distribution of Age Group", ageDist) +
+        distTableHtml("Distribution of Gender", genderDist) +
+        distTableHtml("Distribution of Gender (Y + YA only)", youthGenderDist);
+    }
+
+    function renderMeta() {
+      const ev = activeEvent();
+      const source = ev.eventUrl ? ` · Source: <a href="${ev.eventUrl}" target="_blank" rel="noopener noreferrer">${ev.eventUrl}</a>` : "";
+      const generated = state.data.generatedAt ? `Data generated ${new Date(state.data.generatedAt).toLocaleString()}` : "Using local data file";
+      document.getElementById("generatedAt").innerHTML = `${generated}${source}`;
+    }
+
+    function renderVisibility() {
+      document.getElementById("attendeesPage").style.display = state.activePage === "attendees" ? "" : "none";
+      document.getElementById("statsPage").style.display = state.activePage === "stats" ? "" : "none";
+    }
+
+    function bindFilters() {
+      const map = [
+        ["qName", "name"],
+        ["qLodge", "lodge"],
+        ["qAge", "ageGroup"],
+        ["qGender", "gender"],
+        ["qVariant", "variant"]
+      ];
+      for (const [id, key] of map) {
+        const el = document.getElementById(id);
+        el.oninput = () => {
+          state.filters[key] = String(el.value || "").trim().toLowerCase();
+          if (key === "ageGroup") state.filters[key] = String(el.value || "");
+          renderAttendeeTable();
+        };
+      }
+    }
+
+    function render() {
+      renderTabs();
+      renderMeta();
+      renderVisibility();
+      renderAttendeeTable();
+      renderStats();
+    }
+
+    (async function init() {
+      state.data = await loadData();
+      if (!state.data.events.length) state.data = FALLBACK_DATA;
+      if (!state.data.events.find((e) => e.id === state.activeEventId)) {
+        state.activeEventId = state.data.events[0].id;
+      }
+      bindFilters();
+      render();
+    })();
+  </script>
+</body>
+</html>

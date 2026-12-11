@@ -1,0 +1,32 @@
+{
+  "generatedAt": "2026-12-11T00:29:38.392Z",
+  "events": [
+    {
+      "key": "whale",
+      "id": "whale-pass",
+      "name": "2027 E19 Whale Pass",
+      "eventId": 1372,
+      "eventDate": "2027-02-02",
+      "eventUrl": "https://registration.oa-scouting.org/Event/1372",
+      "attendees": []
+    },
+    {
+      "key": "nef",
+      "id": "nef-2027",
+      "name": "Section E19 New England Fellowship 2027",
+      "eventId": 1370,
+      "eventDate": "2027-06-11",
+      "eventUrl": "https://registration.oa-scouting.org/Event/1370",
+      "attendees": []
+    },
+    {
+      "key": "act",
+      "id": "act-2027",
+      "name": "Section E19 ACT Conference 2027",
+      "eventId": 1371,
+      "eventDate": "2027-04-03",
+      "eventUrl": "https://registration.oa-scouting.org/Event/1371",
+      "attendees": []
+    }
+  ]
+}
