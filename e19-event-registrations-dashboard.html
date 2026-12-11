@@ -209,7 +209,7 @@
     const FALLBACK_DATA = {
       generatedAt: null,
       events: [
-        { id: "whale-pass", name: "2027 E19 Whale Pass", eventId: 1372, eventDate: "2027-02-02", eventUrl: "https://registration.oa-scouting.org/Event/1372", attendees: [] },
+        { id: "whale-pass", name: "2027 E19 Whale Pass", eventId: 1372, eventDate: "2027-02-02", eventUrl: "https://registration.oa-scouting.org/Event/1372", expectedAttendeeCount: 6, attendees: [] },
         { id: "nef-2027", name: "Section E19 New England Fellowship 2027", eventId: 1370, eventDate: "2027-06-11", eventUrl: "https://registration.oa-scouting.org/Event/1370", attendees: [] },
         { id: "act-2027", name: "Section E19 ACT Conference 2027", eventId: 1371, eventDate: "2027-04-03", eventUrl: "https://registration.oa-scouting.org/Event/1371", attendees: [] }
       ]
@@ -289,6 +289,7 @@
           eventId: ev.eventId,
           eventDate,
           eventUrl: ev.eventUrl,
+          expectedAttendeeCount: parseNumber(ev.expectedAttendeeCount),
           attendees
         });
       }
@@ -440,13 +441,18 @@
         `).join("")
         : `<tr><td colspan="5" class="muted">No attendees match current filters.</td></tr>`;
 
-      const all = activeEvent().attendees.length;
-      document.getElementById("tableCount").textContent = `Showing ${rows.length} of ${all} attendees`;
+      const ev = activeEvent();
+      const loaded = ev.attendees.length;
+      const all = ev.expectedAttendeeCount !== null ? ev.expectedAttendeeCount : loaded;
+      const suffix = all > loaded ? ` (loaded ${loaded})` : "";
+      document.getElementById("tableCount").textContent = `Showing ${rows.length} of ${all} attendees${suffix}`;
     }
 
     function renderStats() {
-      const rows = activeEvent().attendees;
-      document.getElementById("totalAttendees").textContent = String(rows.length);
+      const ev = activeEvent();
+      const rows = ev.attendees;
+      const total = ev.expectedAttendeeCount !== null ? ev.expectedAttendeeCount : rows.length;
+      document.getElementById("totalAttendees").textContent = String(total);
 
       const lodgeDist = distribution(rows, "lodge");
       const ageDist = distribution(rows, "ageGroup");
