@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T00:29:38.392Z",
+  "generatedAt": "2026-12-11T00:55:30.000Z",
   "events": [
     {
       "key": "whale",
@@ -9,7 +9,50 @@
       "eventDate": "2027-02-02",
       "eventUrl": "https://registration.oa-scouting.org/Event/1372",
       "expectedAttendeeCount": 6,
-      "attendees": []
+      "attendees": [
+        {
+          "name": "KOSINSKI, ROSEMARY",
+          "lodge": "Tulpe",
+          "birthDate": "11/23/1971",
+          "gender": "Female",
+          "variant": "Whale Pass"
+        },
+        {
+          "name": "STONE, EVAN",
+          "lodge": "Tantamous",
+          "birthDate": "7/20/2007",
+          "gender": "Male",
+          "variant": "Whale Pass"
+        },
+        {
+          "name": "RICHARDSON, HENRY",
+          "lodge": "Abake Mi-Sa-Na-Ki",
+          "birthDate": "3/24/2008",
+          "gender": "Male",
+          "variant": "Whale Pass"
+        },
+        {
+          "name": "DONOHUE, SEAN",
+          "lodge": "Tantamous",
+          "birthDate": "5/17/2012",
+          "gender": "Male",
+          "variant": "Whale Pass"
+        },
+        {
+          "name": "CASE, GRIFFIN",
+          "lodge": "Madockawanda",
+          "birthDate": "7/28/2011",
+          "gender": "Male",
+          "variant": "Whale Pass"
+        },
+        {
+          "name": "GARDNER, CHRISTOPHER",
+          "lodge": "Pennacook",
+          "birthDate": "7/13/1990",
+          "gender": "Male",
+          "variant": "Whale Pass"
+        }
+      ]
     },
     {
       "key": "nef",
