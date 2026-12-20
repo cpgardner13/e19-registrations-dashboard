@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T20:03:21.681Z",
+  "generatedAt": "2026-12-20T12:07:18.944Z",
   "events": [
     {
       "key": "whale",
@@ -9,6 +9,14 @@
       "eventDate": "2027-02-02",
       "eventUrl": "https://registration.oa-scouting.org/Event/1372",
       "attendees": [
+        {
+          "name": "VALCOURT, SCOTT",
+          "lodge": "Madockawanda",
+          "dob": "10/21/1969",
+          "age": "",
+          "gender": "Male",
+          "variant": "Whale Pass"
+        },
         {
           "name": "HELGESON, SAMUEL",
           "lodge": "Tantamous",
@@ -90,7 +98,7 @@
           "variant": "Whale Pass"
         }
       ],
-      "expectedAttendeeCount": 10
+      "expectedAttendeeCount": 11
     },
     {
       "key": "nef",
@@ -101,6 +109,22 @@
       "eventUrl": "https://registration.oa-scouting.org/Event/1370",
       "attendees": [
         {
+          "name": "SARTO, PATRICK",
+          "lodge": "Madockawanda",
+          "dob": "5/19/1978",
+          "age": "",
+          "gender": "Male",
+          "variant": "Lodge Delegate"
+        },
+        {
+          "name": "SARTO, JAYDEN",
+          "lodge": "Madockawanda",
+          "dob": "5/18/2010",
+          "age": "",
+          "gender": "Male",
+          "variant": "Lodge Delegate"
+        },
+        {
           "name": "CHARRETTE, MATHIEU",
           "lodge": "Madockawanda",
           "dob": "10/8/2007",
@@ -109,7 +133,7 @@
           "variant": "Section Officer/Guest"
         }
       ],
-      "expectedAttendeeCount": 1
+      "expectedAttendeeCount": 3
     },
     {
       "key": "act",
@@ -120,6 +144,22 @@
       "eventUrl": "https://registration.oa-scouting.org/Event/1371",
       "attendees": [
         {
+          "name": "SARTO, PATRICK",
+          "lodge": "Madockawanda",
+          "dob": "5/19/1978",
+          "age": "",
+          "gender": "Male",
+          "variant": "Attendee"
+        },
+        {
+          "name": "SARTO, JAYDEN",
+          "lodge": "Madockawanda",
+          "dob": "5/18/2010",
+          "age": "",
+          "gender": "Male",
+          "variant": "Attendee"
+        },
+        {
           "name": "CHARRETTE, MATHIEU",
           "lodge": "Madockawanda",
           "dob": "10/8/2007",
@@ -128,7 +168,7 @@
           "variant": "Section Officer/Guest"
         }
       ],
-      "expectedAttendeeCount": 1
+      "expectedAttendeeCount": 3
     }
   ]
 }
